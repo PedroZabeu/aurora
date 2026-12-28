@@ -189,7 +189,7 @@ h1 + .rotulo, h2 + .rotulo { margin-top: 10px; }
 .abas [aria-current] { border-color: var(--verde-forte); color: var(--tinta); font-weight: 500; }
 .abas span { font-size: 14px; font-weight: 400; color: var(--verde-forte); }
 .tabela { margin-top: 28px; overflow: hidden; border: 1px solid var(--linha); border-radius: 20px; }
-.tabela > div { display: grid; grid-template-columns: minmax(0, 1fr) 150px 150px; align-items: center; gap: 12px; min-height: 62px; padding: 10px 26px; }
+.tabela > div { display: grid; grid-template-columns: minmax(0, 1fr) 170px 170px; align-items: center; gap: 12px; min-height: 62px; padding: 10px 26px; }
 .tabela > div + div { border-top: 1px solid var(--linha); }
 .tabela .cab { min-height: 44px; background: var(--fundo); font-size: 14px; color: var(--suave); }
 .tabela a b { display: block; font-weight: 600; }
@@ -199,7 +199,7 @@ h1 + .rotulo, h2 + .rotulo { margin-top: 10px; }
 .alunos > div > span { color: var(--suave); }
 .alunos > div > .on { color: var(--tinta); }
 .alunos .on::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 9px; border-radius: 50%; background: var(--verde); }
-.interruptor { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--suave); }
+.interruptor { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--suave); white-space: nowrap; }
 .interruptor .aberta { font-weight: 500; color: var(--verde-forte); }
 .interruptor button { position: relative; flex: none; width: 48px; height: 28px; padding: 3px; border: 0; border-radius: 99px; background: #8a9692; transition: background .2s; }
 .interruptor button::after { content: ""; position: absolute; inset: -8px; }
