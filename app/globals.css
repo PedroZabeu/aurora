@@ -115,6 +115,48 @@ ol, ul { list-style: none; padding: 0; }
 .piramide > div p { padding: 16px 18px; border: 1px solid var(--linha); border-radius: 14px; background: #fff; color: var(--sub); }
 .piramide b { display: block; font-weight: 600; color: var(--tinta); }
 
+/* Conta */
+.conta { max-width: 400px; margin: 0 auto; padding: 6vh 20px 72px; }
+.conta h1 { font: 500 36px/1.1 var(--titulo); letter-spacing: -.025em; }
+.conta .intro { margin-bottom: 24px; }
+.form { display: grid; gap: 16px; margin-top: 28px; }
+.form label { display: grid; gap: 6px; font-size: 14px; font-weight: 500; }
+.form small { font-size: 13px; font-weight: 400; color: var(--suave); }
+input, select { width: 100%; padding: 12px 14px; border: 1px solid #cfd7d4; border-radius: 12px; background: #fff; color: inherit; font: inherit; font-size: 16px; font-weight: 400; }
+input.codigo { text-transform: uppercase; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.btn:is(button) { border: 0; font-weight: 500; }
+button:disabled { opacity: .55; cursor: default; }
+.erro { font-size: 14px; color: #a83232; }
+.erro:empty { display: none; }
+.troca { margin-top: 20px; font-size: 14px; color: var(--sub); }
+.troca :is(a, button), .quem button { padding: 0; border: 0; background: none; color: var(--verde-forte); text-decoration: underline; text-underline-offset: 3px; }
+.quem { position: absolute; left: 26px; right: 26px; bottom: 24px; display: grid; justify-items: start; gap: 2px; font-size: 14px; }
+.quem span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Squads */
+.painel { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 40px; margin: 28px 0 16px; padding: 22px 26px; border: 1px solid var(--linha); border-radius: 20px; }
+.painel small { display: block; font-size: 13px; color: var(--suave); }
+.painel strong { font: 500 26px/1.2 var(--titulo); }
+.painel .codigo { letter-spacing: .06em; user-select: all; }
+.painel-acao { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-left: auto; font-size: 14px; color: var(--sub); }
+.painel .btn { padding: 11px 22px; font-size: 15px; }
+.btn.claro { background: #fff; color: var(--tinta); box-shadow: inset 0 0 0 1px #cfd7d4; }
+.btn.claro:hover { background: var(--fundo); }
+.squads { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; margin-top: 28px; }
+.squads.editavel { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); margin-top: 0; }
+.squads > li { padding: 20px 22px; border: 1px solid var(--linha); border-radius: 20px; }
+.squads > .meu { border-color: #bfe3d1; background: var(--verde-claro); }
+.squads h2 { margin-bottom: 8px; font: 500 20px/1.2 var(--titulo); }
+.squads ul li { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 40px; font-size: 15px; color: var(--sub); }
+.squads ul li > span:first-child { overflow-wrap: anywhere; }
+.confirma { display: flex; flex: none; align-items: center; gap: 6px; }
+.confirma select { width: auto; padding: 6px 8px; border-radius: 9px; font-size: 14px; }
+.confirma button { min-width: 32px; min-height: 32px; padding: 0 8px; border: 0; border-radius: 9px; background: none; font-size: 14px; color: var(--sub); }
+.confirma button:hover { background: var(--fundo); }
+.confirma .x { font-size: 18px; color: var(--suave); }
+.confirma .perigo { color: #a83232; font-weight: 500; }
+
 /* Programa */
 .aulas { margin-top: 32px; overflow: hidden; border: 1px solid var(--linha); border-radius: 20px; box-shadow: 0 24px 60px -40px rgb(16 24 22 / .3); }
 .aulas li + li { border-top: 1px solid var(--linha); }
@@ -132,10 +174,13 @@ a.aula:focus-visible { outline-offset: -3px; }
 }
 @media (max-width: 760px) {
   .dash { display: block; }
-  .dash-lateral { position: static; height: auto; padding: 18px 20px 12px; border-right: 0; border-bottom: 1px solid var(--linha); }
+  .dash-lateral { position: relative; height: auto; padding: 18px 20px 12px; border-right: 0; border-bottom: 1px solid var(--linha); }
   .dash-lateral > a { padding: 0; }
   .menu { flex-direction: row; margin: 14px 0 0 -12px; }
+  .quem { inset: 22px 20px auto auto; grid-auto-flow: column; gap: 12px; max-width: 55%; }
   .dash-tela { padding-top: 32px; }
+  .painel-acao { margin-left: 0; }
+  .squads.editavel { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
   .miolo, .previa { grid-template-columns: minmax(0, 1fr); }

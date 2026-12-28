@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { exigirPerfil } from "@/lib/perfil";
 
 export const metadata: Metadata = { title: "Prova | Estratégia na Prática" };
 
-export default function Prova() {
+export default async function Prova() {
+  await exigirPerfil();
   return (
     <>
       <h1>Prova</h1>

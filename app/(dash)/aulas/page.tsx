@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AULAS } from "@/lib/conteudo";
+import { exigirPerfil } from "@/lib/perfil";
 
 export const metadata: Metadata = { title: "Aulas | Estratégia na Prática" };
 
-export default function Aulas() {
+export default async function Aulas() {
+  await exigirPerfil();
   return (
     <>
       <h1>Aulas</h1>
