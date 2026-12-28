@@ -33,7 +33,7 @@ ol, ul { list-style: none; padding: 0; }
 .digita b { font-weight: 500; color: var(--verde-forte); }
 .digita i { display: inline-block; width: 2px; height: .85em; margin-left: .06em; vertical-align: -.06em; background: var(--verde); animation: pisca 1.05s steps(1) infinite; }
 @keyframes pisca { 50% { opacity: 0; } }
-.acoes { margin-top: 28px; }
+.acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
 .btn { display: inline-block; padding: 14px 34px; border-radius: 99px; background: var(--tinta); color: #fff; font-size: 16px; font-weight: 500; box-shadow: 0 10px 24px -12px rgb(16 24 22 / .55); transition: transform .3s var(--curva), background .3s; }
 .btn:hover { transform: translateY(-2px); background: var(--verde-forte); }
 

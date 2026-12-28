@@ -23,5 +23,4 @@ export async function proxy(request: NextRequest) {
   return resposta;
 }
 
-// A landing fica de fora: ela não depende de sessão.
-export const config = { matcher: ["/aulas/:path*", "/squads/:path*", "/prova/:path*", "/entrar", "/cadastro", "/senha"] };
+export const config = { matcher: ["/", "/aulas/:path*", "/squads/:path*", "/prova/:path*", "/entrar", "/cadastro", "/senha"] };

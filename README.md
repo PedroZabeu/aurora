@@ -10,7 +10,7 @@ npm run typecheck
 npm run build
 ```
 
-A landing é `/`. O botão Entrar abre o dash, com `/aulas`, `/squads` e `/prova`. O dash pede login.
+A landing é `/`. Quem não está logado vê Login e Cadastre-se; quem está, vê Entrar, que abre o dash, com `/aulas`, `/squads` e `/prova`. O dash pede login.
 
 Os textos estão em `lib/conteudo.ts`, `components/ferramentas.tsx` e nas páginas de `app/(dash)`.
 

@@ -40,7 +40,7 @@ function useTypewriter(pausado: boolean) {
   return estado;
 }
 
-export function Hero() {
+export function Hero({ logado }: { logado: boolean }) {
   const [pausado, setPausado] = useState(false);
   const { passo, letras } = useTypewriter(pausado);
   const { verbo, resto } = PASSOS[passo];
@@ -81,7 +81,12 @@ export function Hero() {
         <i />
       </button>
       <div className="acoes">
-        <Link className="btn" href="/aulas">Entrar</Link>
+        {logado ? <Link className="btn" href="/aulas">Entrar</Link> : (
+          <>
+            <Link className="btn" href="/entrar">Login</Link>
+            <Link className="btn claro" href="/cadastro">Cadastre-se</Link>
+          </>
+        )}
       </div>
 
       <div className="palco" aria-hidden="true">
