@@ -115,10 +115,30 @@ ol, ul { list-style: none; padding: 0; }
 .piramide > div p { padding: 16px 18px; border: 1px solid var(--linha); border-radius: 14px; background: #fff; color: var(--sub); }
 .piramide b { display: block; font-weight: 600; color: var(--tinta); }
 
-/* Conta */
-.conta { max-width: 400px; margin: 0 auto; padding: 6vh 20px 72px; }
-.conta h1 { font: 500 36px/1.1 var(--titulo); letter-spacing: -.025em; }
-.conta .intro { margin-bottom: 24px; }
+/* Conta: crachá nas cores do logo da FGV */
+.conta { --azul: #003e7e; --verde-forte: #00509f; min-height: 100vh; overflow: hidden; padding: 0 16px 56px; background: linear-gradient(#eef3f8, #f8fafc 60%); }
+.conta :focus-visible { outline-color: rgb(5 149 213 / .5); }
+.conta-inicio { position: absolute; z-index: 1; top: 24px; left: var(--lado); }
+.pendurado { width: 100%; max-width: 408px; margin: 0 auto; transform-origin: 50% -200px; animation: balanca 1.8s ease-out backwards; }
+@keyframes balanca { 0% { transform: translateY(-110%) rotate(-3deg); } 40% { transform: rotate(2deg); } 62% { transform: rotate(-1.2deg); } 82% { transform: rotate(.5deg); } }
+.cordao { position: relative; width: 26px; height: 104px; margin: 0 auto; background: linear-gradient(90deg, #00346b, var(--azul) 30% 70%, #00346b); }
+.cordao::before { content: ""; position: absolute; left: 50%; bottom: -14px; width: 34px; height: 20px; margin-left: -17px; border-radius: 5px; background: linear-gradient(#eef1f4, #b4bdc6); box-shadow: 0 1px 2px rgb(0 30 62 / .3); }
+.cordao::after { content: ""; position: absolute; z-index: 1; left: 50%; bottom: -36px; width: 12px; height: 26px; margin-left: -6px; border-radius: 3px 3px 6px 6px; background: linear-gradient(90deg, #aab4be, #e6eaee 45%, #a3adb8); }
+.cracha { position: relative; overflow: hidden; margin-top: 10px; padding: 58px 32px 0; border-radius: 24px; background: #fff; box-shadow: 0 0 0 1px rgb(0 62 126 / .07), 0 44px 80px -40px rgb(0 40 84 / .45), 0 4px 12px rgb(0 40 84 / .05); }
+.cracha::before { content: ""; position: absolute; top: 14px; left: 50%; width: 64px; height: 12px; margin-left: -32px; border-radius: 99px; background: #e6edf4; box-shadow: inset 0 1px 2px rgb(0 40 84 / .25); }
+.cracha-topo { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--suave); }
+.cracha-topo img { width: 132px; height: auto; }
+.cracha h1 { margin-top: 28px; font: 500 34px/1.08 var(--titulo); letter-spacing: -.025em; color: var(--azul); }
+.apoio { margin-top: 6px; font-size: 15px; color: var(--sub); }
+.cracha .form { margin-top: 24px; }
+.cracha .btn { width: 100%; background: var(--azul); text-align: center; box-shadow: 0 12px 24px -14px rgb(0 62 126 / .8); }
+.cracha > .btn { margin-top: 24px; }
+.cracha .btn:hover { background: #00509f; }
+.titular { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: end; gap: 14px; }
+.foto { display: grid; place-items: center; width: 64px; height: 76px; border-radius: 12px; background: #e6f0f8; color: var(--azul); font: 500 26px/1 var(--titulo); }
+.foto svg { width: 34px; fill: none; stroke: #8fb0cd; stroke-width: 1.6; stroke-linecap: round; }
+.cracha-pe { margin: 26px -32px 0; padding: 16px 32px 18px; background: var(--azul); font-size: 13px; color: #dbe8f4; }
+.cracha .troca { text-align: center; }
 .form { display: grid; gap: 16px; margin-top: 28px; }
 .form label { display: grid; gap: 6px; font-size: 14px; font-weight: 500; }
 .form small { font-size: 13px; font-weight: 400; color: var(--suave); }
@@ -183,6 +203,9 @@ a.aula:focus-visible { outline-offset: -3px; }
   .squads.editavel { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
+  .cracha { padding-inline: 24px; }
+  .cracha h1 { font-size: 29px; }
+  .cracha-pe { margin-inline: -24px; padding-inline: 24px; }
   .miolo, .previa { grid-template-columns: minmax(0, 1fr); }
   .lateral { display: none; }
   .tela { padding: 20px; }
