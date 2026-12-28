@@ -189,6 +189,22 @@ button:disabled { opacity: .55; cursor: default; }
 .confirma .x { font-size: 18px; color: var(--suave); }
 .confirma .perigo { color: #a83232; font-weight: 500; }
 
+/* Controle */
+.controle li { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; align-items: center; gap: 4px 20px; min-height: 64px; padding: 12px 26px; }
+.controle li > span { font-size: 14px; color: var(--suave); }
+.controle b { font-weight: 600; letter-spacing: -.01em; }
+.controle + .controle { margin-top: 16px; }
+.interruptor { display: flex; align-items: center; justify-content: flex-end; gap: 14px; font-size: 14px; color: var(--suave); }
+.interruptor .aberta { font-weight: 500; color: var(--verde-forte); }
+.interruptor button { flex: none; width: 48px; height: 28px; padding: 3px; border: 0; border-radius: 99px; background: #8a9692; transition: background .2s; }
+.interruptor button[aria-checked="true"] { background: var(--verde-forte); }
+.interruptor button:disabled { opacity: .4; }
+.interruptor i { display: block; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(16 24 22 / .3); transition: transform .25s var(--curva); }
+.interruptor button[aria-checked="true"] i { transform: translateX(20px); }
+.aviso { margin-bottom: 20px; padding: 12px 16px; border-radius: 12px; background: var(--verde-claro); font-size: 14px; color: var(--sub); }
+.aviso a { color: var(--verde-forte); text-decoration: underline; text-underline-offset: 3px; }
+.cadeado { justify-self: end; align-self: center; width: 18px; fill: none; stroke: #8a9692; stroke-width: 1.7; stroke-linecap: round; }
+
 /* Programa */
 .aulas { margin-top: 32px; overflow: hidden; border: 1px solid var(--linha); border-radius: 20px; box-shadow: 0 24px 60px -40px rgb(16 24 22 / .3); }
 .aulas li + li { border-top: 1px solid var(--linha); }
@@ -228,6 +244,10 @@ a.aula:focus-visible { outline-offset: -3px; }
   .matriz { font-size: 14px; }
   .matriz :is(th, td) { padding-inline: 6px; }
   .aula { grid-template-columns: minmax(0, 1fr); padding: 16px 18px; }
+  .aula { position: relative; }
+  .aula .cadeado { position: absolute; top: 18px; right: 18px; }
+  .controle li { grid-template-columns: minmax(0, 1fr); padding: 14px 18px; }
+  .interruptor { justify-content: space-between; }
   .vazio { padding: 24px 20px; }
 }
 @media (prefers-reduced-motion: reduce) {

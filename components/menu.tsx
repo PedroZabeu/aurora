@@ -8,12 +8,13 @@ const ITENS = [
   { href: "/squads", nome: "Squads" },
   { href: "/prova", nome: "Prova" },
 ];
+const CONTROLE = { href: "/controle", nome: "Controle" };
 
-export function Menu() {
+export function Menu({ professor }: { professor: boolean }) {
   const caminho = usePathname();
   return (
     <nav className="menu" aria-label="Principal">
-      {ITENS.map(({ href, nome }) => (
+      {(professor ? [...ITENS, CONTROLE] : ITENS).map(({ href, nome }) => (
         <Link
           key={href}
           href={href}

@@ -18,6 +18,8 @@ Os textos estão em `lib/conteudo.ts`, `components/ferramentas.tsx` e nas págin
 
 O aluno se cadastra em `/cadastro` com o código da turma, que o professor vê em `/squads`. O sorteio também fica em `/squads`.
 
+Em `/controle`, o professor abre e fecha cada aula para os alunos. A página de cada aula chama `exigirAula()` antes de montar o conteúdo.
+
 O banco está em `supabase/migrations`. As tabelas só aceitam leitura pela API, e as gravações passam pelas funções da migration.
 
 Quem esquece a senha pede uma provisória ao professor, que a gera em `/squads`. Para trocar a de um professor, use o SQL Editor:

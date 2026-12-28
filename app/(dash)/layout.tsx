@@ -10,7 +10,7 @@ export default async function DashLayout({ children }: { children: React.ReactNo
     <div className="dash">
       <aside className="dash-lateral">
         <Link href="/" aria-label="Aurora, página inicial"><Logo curto /></Link>
-        <Menu />
+        <Menu professor={perfil.papel === "professor"} />
         <div className="quem">
           <span>{perfil.nome}</span>
           <Link href="/senha">Trocar senha</Link>

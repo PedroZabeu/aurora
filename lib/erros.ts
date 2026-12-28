@@ -8,6 +8,7 @@ const MENSAGENS: Record<string, string> = {
   sem_alunos: "Nenhum aluno se cadastrou ainda.",
   so_professor: "Só o professor pode fazer isso.",
   aluno_invalido: "Esse aluno não está mais na turma.",
+  item_invalido: "Esse item não existe.",
   squad_invalido: "Esse squad não existe.",
   invalid_credentials: "E-mail ou senha incorretos.",
   user_already_exists: "Este e-mail já tem cadastro. Use Entrar.",
