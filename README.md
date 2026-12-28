@@ -9,6 +9,8 @@ npm run typecheck
 npm run build
 ```
 
-O texto da landing está em `lib/conteudo.ts` e `components/ferramentas.tsx`.
+A landing é `/`. O botão Entrar abre o dash, com `/aulas`, `/squads` e `/prova`. Ainda não há login.
+
+Os textos estão em `lib/conteudo.ts`, `components/ferramentas.tsx` e nas páginas de `app/(dash)`.
 
 O site é público: não inclua a resposta do case, metas ou números da Aurora.

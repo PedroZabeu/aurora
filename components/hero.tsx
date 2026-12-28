@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { PASSOS, SCQ } from "@/lib/conteudo";
 import { Logo } from "./logo";
@@ -46,10 +47,18 @@ export function Hero() {
   const janela = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const aoRolar = () => janela.current?.style.setProperty("--p", String(Math.min(scrollY / 400, 1)));
+    // A janela fica reta no fim da rolagem, qualquer que seja a altura da tela.
+    const aoRolar = () => {
+      const curso = Math.min(document.documentElement.scrollHeight - innerHeight, 400);
+      janela.current?.style.setProperty("--p", String(curso > 0 ? Math.min(scrollY / curso, 1) : 1));
+    };
     aoRolar();
     addEventListener("scroll", aoRolar, { passive: true });
-    return () => removeEventListener("scroll", aoRolar);
+    addEventListener("resize", aoRolar);
+    return () => {
+      removeEventListener("scroll", aoRolar);
+      removeEventListener("resize", aoRolar);
+    };
   }, []);
 
   return (
@@ -72,8 +81,7 @@ export function Hero() {
         <i />
       </button>
       <div className="acoes">
-        <a className="btn cheio" href="#aula-1">Ver a primeira aula</a>
-        <a className="btn" href="#programa">Programa</a>
+        <Link className="btn" href="/aulas">Entrar</Link>
       </div>
 
       <div className="palco" aria-hidden="true">
