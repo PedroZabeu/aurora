@@ -36,20 +36,19 @@ export function TrocarSenha({ email, provisoria }: { email: string; provisoria: 
   }
 
   return (
-    <Cracha apoio={provisoria ? "Crie sua nova senha para continuar." : "Troque sua senha."}>
+    <Cracha>
       <form className="form" onSubmit={enviar}>
         <input type="hidden" name="username" autoComplete="username" value={email} readOnly />
         {!provisoria && <label>Senha atual<input name="atual" type="password" autoComplete="current-password" required /></label>}
         <label>
           Senha nova
-          <input name="nova" type="password" autoComplete="new-password" required minLength={8} />
-          <small>Com 8 caracteres ou mais.</small>
+          <input name="nova" type="password" placeholder="8 ou mais caracteres" autoComplete="new-password" required minLength={8} />
         </label>
         <label>Repita a senha nova<input name="repetida" type="password" autoComplete="new-password" required minLength={8} /></label>
         <p className="erro" role="alert">{erro}</p>
-        <button className="btn" disabled={enviando}>{enviando ? "Aguarde" : "Salvar senha"}</button>
+        <button className="btn" disabled={enviando}>{enviando ? "Aguarde" : "Salvar"}</button>
       </form>
-      <p className="troca">{provisoria ? <>Não é você? <Sair /></> : <Link href="/aulas">Voltar sem trocar</Link>}</p>
+      <p className="troca">{provisoria ? <Sair /> : <Link href="/aulas">Voltar</Link>}</p>
     </Cracha>
   );
 }

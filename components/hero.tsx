@@ -95,9 +95,10 @@ export function Hero({ logado }: { logado: boolean }) {
           <div className="miolo">
             <div className="lateral">
               <Logo curto />
-              <span className="ativo">Aulas</span>
-              <span>Squads</span>
-              <span>Prova</span>
+              <span>Meu squad</span>
+              <span>Conceitos</span>
+              <span className="ativo">Aula 1</span>
+              <span>Aula 2</span>
             </div>
             <div className="tela">
               <strong>Definir o problema</strong>

@@ -3,23 +3,14 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { traduzErro } from "@/lib/erros";
+import { iniciais } from "@/lib/nomes";
 import { supabaseNavegador } from "@/lib/supabase/navegador";
 import { Cracha } from "./cracha";
 import { Sair } from "./sair";
 
 type Modo = "entrar" | "cadastro" | "codigo";
 
-const TEXTOS = {
-  entrar: { apoio: "Entre com seu e-mail e sua senha.", botao: "Entrar" },
-  cadastro: { apoio: "Preencha seu crachá da turma.", botao: "Criar cadastro" },
-  codigo: { apoio: "Falta o código da turma para liberar seu crachá.", botao: "Continuar" },
-};
-
-const iniciais = (nome: string) => {
-  const partes = nome.trim().split(/\s+/).filter(Boolean);
-  const pontas = partes.length > 1 ? [partes[0], partes[partes.length - 1]] : partes;
-  return pontas.map((p) => p[0].toUpperCase()).join("");
-};
+const BOTAO = { entrar: "Entrar", cadastro: "Criar cadastro", codigo: "Continuar" };
 
 /**
  * O login roda no navegador, e não no servidor, porque o Supabase limita tentativas por IP.
@@ -68,8 +59,8 @@ export function Conta({ modo: inicial }: { modo: Modo }) {
   }
 
   return (
-    <Cracha apoio={aviso || TEXTOS[modo].apoio}>
-      {aviso ? <Link className="btn" href="/entrar">Entrar</Link> : (
+    <Cracha>
+      {aviso ? <><p className="apoio" role="status">{aviso}</p><Link className="btn" href="/entrar">Entrar</Link></> : (
         <form className="form" onSubmit={enviar}>
           {modo !== "entrar" && (
             <div className="titular">
@@ -88,10 +79,9 @@ export function Conta({ modo: inicial }: { modo: Modo }) {
               <label>
                 Senha
                 <input
-                  name="senha" type="password" required minLength={modo === "cadastro" ? 8 : undefined}
+                  name="senha" type="password" placeholder={modo === "cadastro" ? "8 ou mais caracteres" : undefined} required minLength={modo === "cadastro" ? 8 : undefined}
                   autoComplete={modo === "cadastro" ? "new-password" : "current-password"}
                 />
-                {modo === "cadastro" && <small>Senha nova, com 8 caracteres ou mais.</small>}
               </label>
             </>
           )}
@@ -99,22 +89,21 @@ export function Conta({ modo: inicial }: { modo: Modo }) {
             <label>
               Código da turma
               <input name="codigo" className="codigo" autoComplete="off" autoCapitalize="characters" spellCheck={false} required maxLength={20} />
-              <small>O professor passa o código na aula.</small>
             </label>
           )}
           <p className="erro" role="alert">{erro}</p>
-          <button className="btn" disabled={enviando}>{enviando ? "Aguarde" : TEXTOS[modo].botao}</button>
+          <button className="btn" disabled={enviando}>{enviando ? "Aguarde" : BOTAO[modo]}</button>
         </form>
       )}
       {modo === "entrar" && (
         <details className="esqueci">
           <summary>Esqueci a senha</summary>
-          <p>Fale com o professor. Ele gera uma senha provisória, e você cria outra ao entrar.</p>
+          <p>Peça uma senha provisória ao professor.</p>
         </details>
       )}
-      {modo === "entrar" && <p className="troca">Primeira vez aqui? <Link href="/cadastro">Criar cadastro</Link></p>}
-      {modo === "cadastro" && !aviso && <p className="troca">Já tem cadastro? <Link href="/entrar">Entrar</Link></p>}
-      {modo === "codigo" && <p className="troca">Não é você? <Sair /></p>}
+      {modo === "entrar" && <p className="troca"><Link href="/cadastro">Cadastre-se</Link></p>}
+      {modo === "cadastro" && !aviso && <p className="troca"><Link href="/entrar">Login</Link></p>}
+      {modo === "codigo" && <p className="troca"><Sair /></p>}
     </Cracha>
   );
 }

@@ -1,39 +1,64 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
+import Link from "next/link";
+import { Alunos } from "@/components/alunos";
+import { Atualiza } from "@/components/atualiza";
 import { Interruptor } from "@/components/interruptor";
 import { AULAS } from "@/lib/conteudo";
 import { lerAbertas } from "@/lib/liberacoes";
-import { exigirPerfil } from "@/lib/perfil";
+import { nomeDaTela } from "@/lib/nomes";
+import { exigirProfessor } from "@/lib/perfil";
+import { supabaseServidor } from "@/lib/supabase/servidor";
+import { lerTurma } from "@/lib/turma";
 
 export const metadata: Metadata = { title: "Controle | Estratégia na Prática" };
 
-export default async function Controle() {
-  const { papel } = await exigirPerfil();
-  if (papel !== "professor") redirect("/aulas");
-  const abertas = await lerAbertas();
+export default async function Controle({ searchParams }: { searchParams: Promise<{ aba?: string }> }) {
+  await exigirProfessor();
+  const verAlunos = (await searchParams).aba === "alunos";
+  const supabase = await supabaseServidor();
+  const [abertas, { turma, alunos }, provas] = await Promise.all([lerAbertas(), lerTurma(), supabase.rpc("provas_com_questoes")]);
+  if (provas.error) throw new Error(provas.error.message);
+  const comQuestoes = provas.data as number[];
+  const online = alunos.filter((a) => a.onde);
+  const telas = [...new Set(online.map((a) => a.onde!))].sort();
+
   return (
     <>
       <h1>Controle</h1>
-      <p className="intro">Escolha o que os alunos podem abrir. A tela deles muda em cerca de 10 segundos.</p>
-      <ul className="aulas controle">
-        {AULAS.map((a, i) => (
-          <li key={a.data}>
-            <span>{a.data}</span>
-            <b>{a.titulo}</b>
-            <Interruptor
-              item={`aula-${i + 1}`} nome={`a aula ${i + 1}`} aberta={abertas.has(`aula-${i + 1}`)}
-              indisponivel={a.href ? undefined : "Sem conteúdo ainda"}
-            />
-          </li>
-        ))}
-      </ul>
-      <ul className="aulas controle">
-        <li>
-          <span>10 questões</span>
-          <b>Prova</b>
-          <Interruptor item="prova" nome="a prova" aberta={abertas.has("prova")} indisponivel="Ainda não disponível" />
-        </li>
-      </ul>
+      <nav className="abas" aria-label="Controle">
+        <Link href="/controle" aria-current={verAlunos ? undefined : "page"}>Liberações</Link>
+        <Link href="/controle?aba=alunos" aria-current={verAlunos ? "page" : undefined}>Alunos <span>{online.length} online</span></Link>
+      </nav>
+      {verAlunos ? (
+        <>
+          <div className="painel">
+            <div><small>Cadastrados</small><strong>{alunos.length}</strong></div>
+            <div><small>Online</small><strong>{online.length}</strong></div>
+            {telas.map((t) => <div key={t}><small>{nomeDaTela(t)}</small><strong>{online.filter((a) => a.onde === t).length}</strong></div>)}
+            <div><small>Código da turma</small><strong className="codigo">{turma.codigo}</strong></div>
+          </div>
+          {alunos.length > 0 && <Alunos alunos={alunos} />}
+        </>
+      ) : (
+        <div className="tabela">
+          <div className="cab"><span>Item</span><span>Aula</span><span>Prova</span></div>
+          <div>
+            <Link href="/conceitos"><b>Conceitos</b></Link>
+            <Interruptor item="conceitos" nome="os Conceitos" aberta={abertas.has("conceitos")} />
+          </div>
+          {AULAS.map((a, i) => {
+            const n = i + 1;
+            return (
+              <div key={n}>
+                <Link href={`/aulas/${n}`}><b>Aula {n}</b><span>{a.data}, {a.titulo}</span></Link>
+                <Interruptor item={`aula-${n}`} nome={`a aula ${n}`} aberta={abertas.has(`aula-${n}`)} />
+                <Interruptor item={`prova-${n}`} nome={`a prova da aula ${n}`} aberta={abertas.has(`prova-${n}`)} vazia={!comQuestoes.includes(n)} />
+              </div>
+            );
+          })}
+        </div>
+      )}
+      <Atualiza />
     </>
   );
 }
