@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { traduzErro } from "@/lib/erros";
-import { Sair } from "./sair";
 import { supabaseNavegador } from "@/lib/supabase/navegador";
+import { Cracha } from "./cracha";
+import { Sair } from "./sair";
 
 type Modo = "entrar" | "cadastro" | "codigo";
 
@@ -67,13 +68,7 @@ export function Conta({ modo: inicial }: { modo: Modo }) {
   }
 
   return (
-    <div className="cracha">
-      <div className="cracha-topo">
-        <img src="/fgv.png" alt="FGV" width={693} height={125} />
-        <span>Verão 2027</span>
-      </div>
-      <h1>Estratégia na Prática</h1>
-      <p className="apoio">{aviso || TEXTOS[modo].apoio}</p>
+    <Cracha apoio={aviso || TEXTOS[modo].apoio}>
       {aviso ? <Link className="btn" href="/entrar">Entrar</Link> : (
         <form className="form" onSubmit={enviar}>
           {modo !== "entrar" && (
@@ -111,10 +106,15 @@ export function Conta({ modo: inicial }: { modo: Modo }) {
           <button className="btn" disabled={enviando}>{enviando ? "Aguarde" : TEXTOS[modo].botao}</button>
         </form>
       )}
+      {modo === "entrar" && (
+        <details className="esqueci">
+          <summary>Esqueci a senha</summary>
+          <p>Fale com o professor. Ele gera uma senha provisória, e você cria outra ao entrar.</p>
+        </details>
+      )}
       {modo === "entrar" && <p className="troca">Primeira vez aqui? <Link href="/cadastro">Criar cadastro</Link></p>}
       {modo === "cadastro" && !aviso && <p className="troca">Já tem cadastro? <Link href="/entrar">Entrar</Link></p>}
       {modo === "codigo" && <p className="troca">Não é você? <Sair /></p>}
-      <p className="cracha-pe">Acesso só ao site da disciplina. Não use a senha dos sistemas da FGV.</p>
-    </div>
+    </Cracha>
   );
 }

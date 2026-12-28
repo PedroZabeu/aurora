@@ -1,6 +1,8 @@
 const MENSAGENS: Record<string, string> = {
   codigo_invalido: "Código da turma incorreto. Confira com o professor.",
   nome_invalido: "Escreva seu nome completo.",
+  "Auth session missing!": "Sua sessão expirou. Saia e entre de novo.",
+  session_not_found: "Sua sessão expirou. Entre de novo.",
   sem_sessao: "Sua sessão expirou. Entre de novo.",
   ja_sorteado: "Os squads já foram sorteados.",
   sem_alunos: "Nenhum aluno se cadastrou ainda.",
@@ -12,6 +14,7 @@ const MENSAGENS: Record<string, string> = {
   email_exists: "Este e-mail já tem cadastro. Use Entrar.",
   email_address_invalid: "Confira o e-mail.",
   validation_failed: "Confira o e-mail e a senha.",
+  same_password: "A senha nova precisa ser diferente da atual.",
   weak_password: "Use uma senha mais longa.",
   email_not_confirmed: "Confirme o cadastro pelo link enviado ao seu e-mail.",
   over_request_rate_limit: "Muitas tentativas. Espere alguns minutos.",

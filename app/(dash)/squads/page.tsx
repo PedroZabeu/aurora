@@ -10,7 +10,7 @@ export default async function Squads() {
   const eu = await exigirPerfil();
   const supabase = await supabaseServidor();
   const { data, error } = await supabase
-    .from("perfis").select("id, nome, papel, squad").eq("papel", "aluno").order("nome").returns<Perfil[]>();
+    .from("perfis").select("id, nome, papel, squad, senha_provisoria").eq("papel", "aluno").order("nome").returns<Perfil[]>();
   if (error) throw new Error(error.message);
 
   if (eu.papel === "professor") {

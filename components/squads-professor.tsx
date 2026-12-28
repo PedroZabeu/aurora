@@ -11,7 +11,8 @@ type Props = { alunos: Perfil[]; codigo: string; squads: number | null };
 export function SquadsProfessor({ alunos, codigo, squads }: Props) {
   const router = useRouter();
   const [erro, setErro] = useState("");
-  const [confirma, setConfirma] = useState<string | null>(null); // "sorteio" ou o id do aluno a remover
+  const [confirma, setConfirma] = useState<string | null>(null); // "sorteio" ou o id do aluno com as opções abertas
+  const [provisoria, setProvisoria] = useState<{ nome: string; senha: string } | null>(null);
   const [salvando, iniciar] = useTransition();
 
   const chamar = (funcao: string, args: Record<string, unknown>) =>
@@ -23,6 +24,16 @@ export function SquadsProfessor({ alunos, codigo, squads }: Props) {
       router.refresh();
     });
 
+  const gerarSenha = (a: Perfil) =>
+    iniciar(async () => {
+      setErro("");
+      setConfirma(null);
+      setProvisoria(null);
+      const { data, error } = await supabaseNavegador().rpc("gerar_senha_provisoria", { p_aluno: a.id });
+      if (error) setErro(traduzErro(error));
+      else setProvisoria({ nome: a.nome, senha: data });
+    });
+
   const numeros = Array.from({ length: squads ?? 0 }, (_, i) => i + 1);
   const semSquad = alunos.filter((a) => !a.squad);
 
@@ -31,6 +42,7 @@ export function SquadsProfessor({ alunos, codigo, squads }: Props) {
       <span>{a.nome}</span>
       {confirma === a.id ? (
         <span className="confirma">
+          <button type="button" disabled={salvando} onClick={() => gerarSenha(a)}>Nova senha</button>
           <button type="button" className="perigo" disabled={salvando} onClick={() => chamar("remover_aluno", { p_aluno: a.id })}>Remover</button>
           <button type="button" onClick={() => setConfirma(null)}>Cancelar</button>
         </span>
@@ -45,7 +57,7 @@ export function SquadsProfessor({ alunos, codigo, squads }: Props) {
               {numeros.map((n) => <option key={n} value={n}>Squad {n}</option>)}
             </select>
           )}
-          <button type="button" className="x" aria-label={`Remover ${a.nome}`} onClick={() => setConfirma(a.id)}>×</button>
+          <button type="button" className="x" aria-label={`Opções de ${a.nome}`} onClick={() => setConfirma(a.id)}>⋯</button>
         </span>
       )}
     </li>
@@ -71,6 +83,15 @@ export function SquadsProfessor({ alunos, codigo, squads }: Props) {
         </div>
       </div>
       <p className="erro" role="alert">{erro}</p>
+      <div role="status">
+        {provisoria && (
+          <div className="provisoria">
+            <p>Senha provisória de <b>{provisoria.nome}</b>. Ela só aparece agora, e será trocada no próximo acesso.</p>
+            <strong className="codigo">{provisoria.senha}</strong>
+            <button type="button" className="btn claro" onClick={() => setProvisoria(null)}>Fechar</button>
+          </div>
+        )}
+      </div>
       {!alunos.length && (
         <div className="vazio"><h2>Nenhum aluno cadastrado</h2><p>Passe o código à turma. Os nomes aparecem aqui conforme cada um se cadastra.</p></div>
       )}

@@ -11,7 +11,11 @@ export default async function DashLayout({ children }: { children: React.ReactNo
       <aside className="dash-lateral">
         <Link href="/" aria-label="Aurora, página inicial"><Logo curto /></Link>
         <Menu />
-        <div className="quem"><span>{perfil.nome}</span><Sair /></div>
+        <div className="quem">
+          <span>{perfil.nome}</span>
+          <Link href="/senha">Trocar senha</Link>
+          <Sair />
+        </div>
       </aside>
       <main className="dash-tela">{children}</main>
     </div>

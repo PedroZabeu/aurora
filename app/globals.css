@@ -150,9 +150,16 @@ button:disabled { opacity: .55; cursor: default; }
 .erro { font-size: 14px; color: #a83232; }
 .erro:empty { display: none; }
 .troca { margin-top: 20px; font-size: 14px; color: var(--sub); }
-.troca :is(a, button), .quem button { padding: 0; border: 0; background: none; color: var(--verde-forte); text-decoration: underline; text-underline-offset: 3px; }
-.quem { position: absolute; left: 26px; right: 26px; bottom: 24px; display: grid; justify-items: start; gap: 2px; font-size: 14px; }
-.quem span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.troca :is(a, button) { padding: 0; border: 0; background: none; color: var(--verde-forte); text-decoration: underline; text-underline-offset: 3px; }
+.esqueci { margin-top: 18px; text-align: center; font-size: 14px; color: var(--sub); }
+.esqueci summary { width: fit-content; margin: 0 auto; list-style: none; color: var(--verde-forte); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.esqueci summary::-webkit-details-marker { display: none; }
+.esqueci p { margin-top: 8px; padding: 12px 14px; border-radius: 12px; background: #eaf2f9; text-align: left; }
+.esqueci + .troca { margin-top: 10px; }
+.quem { position: absolute; left: 14px; right: 14px; bottom: 20px; display: grid; gap: 2px; padding-top: 14px; border-top: 1px solid var(--linha); font-size: 14px; color: var(--sub); }
+.quem span { padding: 0 12px 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; color: var(--tinta); }
+.quem :is(a, button) { padding: 9px 12px; border: 0; border-radius: 10px; background: none; text-align: left; }
+.quem :is(a, button):hover { background: #ecf0ee; color: var(--tinta); }
 
 /* Squads */
 .painel { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 40px; margin: 28px 0 16px; padding: 22px 26px; border: 1px solid var(--linha); border-radius: 20px; }
@@ -163,12 +170,17 @@ button:disabled { opacity: .55; cursor: default; }
 .painel .btn { padding: 11px 22px; font-size: 15px; }
 .btn.claro { background: #fff; color: var(--tinta); box-shadow: inset 0 0 0 1px #cfd7d4; }
 .btn.claro:hover { background: var(--fundo); }
+.provisoria { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-bottom: 16px; padding: 18px 26px; border: 1px solid #bfe3d1; border-radius: 20px; background: var(--verde-claro); font-size: 15px; color: var(--sub); }
+.provisoria p { flex: 1 1 260px; }
+.provisoria b { font-weight: 600; color: var(--tinta); }
+.provisoria strong { font: 500 24px/1.2 var(--titulo); letter-spacing: .06em; user-select: all; }
+.provisoria .btn { padding: 9px 18px; font-size: 14px; }
 .squads { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; margin-top: 28px; }
 .squads.editavel { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); margin-top: 0; }
 .squads > li { padding: 20px 22px; border: 1px solid var(--linha); border-radius: 20px; }
 .squads > .meu { border-color: #bfe3d1; background: var(--verde-claro); }
 .squads h2 { margin-bottom: 8px; font: 500 20px/1.2 var(--titulo); }
-.squads ul li { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 40px; font-size: 15px; color: var(--sub); }
+.squads ul li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; min-height: 40px; font-size: 15px; color: var(--sub); }
 .squads ul li > span:first-child { overflow-wrap: anywhere; }
 .confirma { display: flex; flex: none; align-items: center; gap: 6px; }
 .confirma select { width: auto; padding: 6px 8px; border-radius: 9px; font-size: 14px; }
@@ -197,7 +209,8 @@ a.aula:focus-visible { outline-offset: -3px; }
   .dash-lateral { position: relative; height: auto; padding: 18px 20px 12px; border-right: 0; border-bottom: 1px solid var(--linha); }
   .dash-lateral > a { padding: 0; }
   .menu { flex-direction: row; margin: 14px 0 0 -12px; }
-  .quem { inset: 22px 20px auto auto; grid-auto-flow: column; gap: 12px; max-width: 55%; }
+  .quem { inset: 12px 8px auto auto; grid-auto-flow: column; align-items: center; gap: 0; padding: 0; border: 0; }
+  .quem span { display: none; }
   .dash-tela { padding-top: 32px; }
   .painel-acao { margin-left: 0; }
   .squads.editavel { grid-template-columns: minmax(0, 1fr); }
