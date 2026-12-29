@@ -83,13 +83,13 @@ ol, ul { list-style: none; padding: 0; }
 .ferramentas h2 + p { max-width: 30em; color: var(--sub); }
 .exemplo { font-size: 15px; }
 .exemplo h3 { margin-bottom: 12px; font-size: 14px; font-weight: 600; }
-.scq div { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--linha); }
-.scq div:first-child { padding-top: 0; }
-.scq div:last-child { border: 0; padding-bottom: 0; }
-.scq dt { font-weight: 600; }
-.scq dd { color: var(--sub); }
-.scq div:nth-child(3) :is(dt, dd) { color: var(--verde-forte); }
-.scq .depois :is(dt, dd) { font-weight: 400; color: var(--suave); }
+.deck-scq div { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--linha); }
+.deck-scq div:first-child { padding-top: 0; }
+.deck-scq div:last-child { border: 0; padding-bottom: 0; }
+.deck-scq dt { font-weight: 600; }
+.deck-scq dd { color: var(--sub); }
+.deck-scq div:nth-child(3) :is(dt, dd) { color: var(--verde-forte); }
+.deck-scq .depois :is(dt, dd) { font-weight: 400; color: var(--suave); }
 .dupla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .dupla > div { display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px solid var(--linha); border-radius: 16px; color: var(--sub); }
 .dupla h3 { margin: 0; color: var(--tinta); }
@@ -345,3 +345,7 @@ h1 + .rotulo, h2 + .rotulo { margin-top: 10px; }
   * { animation: none !important; transition: none !important; }
   .janela { transform: none; }
 }
+
+
+/* Deck do SCQ na tela Conceitos */
+.linha-topo + .deck-scq, h1 + .deck-scq { display: block; margin-top: 32px; }

@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { SCQ } from "@/lib/conteudo";
 
 function Ferramenta({ nome, texto, children }: { nome: string; texto: string; children: ReactNode }) {
   return (
@@ -16,18 +15,6 @@ function Ferramenta({ nome, texto, children }: { nome: string; texto: string; ch
 export function Ferramentas() {
   return (
     <ol className="ferramentas">
-      <Ferramenta
-        nome="SCQA"
-        texto="Organiza o problema em situação, complicação, pergunta e resposta. Na primeira aula, o foco é o SCQ. Uma boa pergunta tem meta, prazo e limite."
-      >
-        <dl className="scq">
-          {SCQ.map((s) => (
-            <div key={s.nome}><dt>{s.nome}</dt><dd>{s.texto}</dd></div>
-          ))}
-          <div className="depois"><dt>Resposta</dt><dd>Só vem no fim do projeto.</dd></div>
-        </dl>
-      </Ferramenta>
-
       <Ferramenta nome="MECE" texto="Desagrega o problema em partes sem repetição e sem buraco. O desenho dessa divisão é a issue tree.">
         <div className="dupla">
           <div>
