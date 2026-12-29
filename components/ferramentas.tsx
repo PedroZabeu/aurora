@@ -15,36 +15,6 @@ function Ferramenta({ nome, texto, children }: { nome: string; texto: string; ch
 export function Ferramentas() {
   return (
     <ol className="ferramentas">
-      <Ferramenta nome="MECE" texto="Desagrega o problema em partes sem repetição e sem buraco. O desenho dessa divisão é a issue tree.">
-        <div className="dupla">
-          <div>
-            <h3>Não é MECE</h3>
-            <ul className="partes"><li>Comida</li><li>Delivery</li><li>Lazer</li></ul>
-            <p>Delivery já é comida, e falta moradia.</p>
-          </div>
-          <div className="certo">
-            <h3>É MECE</h3>
-            <ul className="partes"><li>Moradia</li><li>Comida</li><li>Transporte</li><li>Lazer</li><li>Outros</li></ul>
-            <p>Cada gasto entra em um só lugar.</p>
-          </div>
-        </div>
-      </Ferramenta>
-
-      <Ferramenta nome="Priorizar a abordagem" texto="Escolhe por onde começar: o que tem mais impacto e dá para mudar. Cada escolha vira uma hipótese a testar.">
-        <table className="matriz">
-          <thead><tr><th scope="col">Gasto</th><th scope="col">Impacto</th><th scope="col">Dá para mudar?</th><th scope="col">Decisão</th></tr></thead>
-          <tbody>
-            <tr className="certo"><th scope="row">Delivery</th><td>Alto</td><td>Sim</td><td>Primeiro</td></tr>
-            <tr><th scope="row">Streaming</th><td>Baixo</td><td>Sim</td><td>Depois</td></tr>
-            <tr><th scope="row">Aluguel</th><td>Alto</td><td>Não</td><td>Fora</td></tr>
-          </tbody>
-        </table>
-        <p className="teste">
-          <b>Hipótese:</b> o delivery causou a maior parte do déficit. <b>Teste:</b> somar o delivery pelo extrato, até
-          sexta. Se subiu menos de R$ 150, a hipótese cai.
-        </p>
-      </Ferramenta>
-
       <Ferramenta
         nome="Indução e dedução"
         texto="São dois caminhos para chegar a uma conclusão. A indução junta fatos parecidos e tira deles uma conclusão provável. A dedução aplica uma regra a um caso."

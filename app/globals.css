@@ -347,5 +347,7 @@ h1 + .rotulo, h2 + .rotulo { margin-top: 10px; }
 }
 
 
-/* Deck do SCQ na tela Conceitos */
-.linha-topo + .deck-scq, h1 + .deck-scq { display: block; margin-top: 32px; }
+
+/* Decks de slides na tela Conceitos */
+.titulo-deck { margin: 44px 0 20px; font: 500 28px/1.15 var(--titulo); letter-spacing: -.02em; }
+.deck-app { display: block; }
